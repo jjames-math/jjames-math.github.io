@@ -10,6 +10,15 @@
 #   lat, lon: coordinates of the city (required for the map)
 #   url: event website (optional)
 
+- name: PA²IN – PDE, Analysis, Artificial Intelligence, and Numerics
+  type: Conference
+  host: IMPA
+  city: Rio de Janeiro
+  country: Brazil
+  date: "2027-01"
+  lat: -22.907
+  lon: -43.173
+
 - name: 8th BCAM–UPV/EHU Summer School on Harmonic Analysis and PDEs
   type: Summer school
   host: BCAM and UPV/EHU
