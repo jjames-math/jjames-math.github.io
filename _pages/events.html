@@ -1,0 +1,135 @@
+---
+layout: page
+permalink: /events/
+title: events
+description:
+nav: true
+nav_order: 3
+---
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
+
+<style>
+  .events-section { margin-bottom: 2rem; }
+  .events-list { list-style: none; padding-left: 0; }
+  .events-list li { padding: 0.4rem 0; border-bottom: 1px solid var(--global-divider-color); }
+  .events-list .ev-date { display: inline-block; min-width: 6.5rem; font-weight: 500; color: var(--global-theme-color); }
+  .events-list .ev-place { color: var(--global-text-color-light); }
+  #events-map { height: 460px; width: 100%; border-radius: 6px; z-index: 0; }
+  .events-tooltip { white-space: normal; width: 290px; font-size: 0.85rem; line-height: 1.35; }
+  .events-tooltip ul { margin: 0.3rem 0 0; padding-left: 1rem; }
+  .events-tooltip li { margin-bottom: 0.2rem; }
+</style>
+
+<div class="events-section">
+  <h2>Upcoming events</h2>
+  <ul class="events-list" id="upcoming-events"></ul>
+</div>
+
+<div class="events-section">
+  <h2>Where I have been</h2>
+  <p class="ev-place">Hover over (or tap) a pin to see the events I attended there.</p>
+  <div id="events-map"></div>
+</div>
+
+<script>
+  (function () {
+    const EVENTS = {{ site.data.events | jsonify }} || [];
+    const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+    const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+    const fmtDate = (d) => {
+      const [y, m, day] = String(d).split("-");
+      const month = m ? MONTHS[parseInt(m, 10) - 1] : "";
+      return [day ? parseInt(day, 10) : "", month, y].filter(Boolean).join(" ");
+    };
+    const isUpcoming = (d) => {
+      const s = String(d);
+      const now = new Date();
+      const pad = (n) => String(n).padStart(2, "0");
+      const thisMonth = now.getFullYear() + "-" + pad(now.getMonth() + 1);
+      const today = thisMonth + "-" + pad(now.getDate());
+      return s.length <= 7 ? s >= thisMonth : s >= today;
+    };
+
+    // Upcoming events list (soonest first)
+    const upcoming = EVENTS.filter((e) => e.date && isUpcoming(e.date)).sort((a, b) => String(a.date).localeCompare(String(b.date)));
+    const list = document.getElementById("upcoming-events");
+    if (upcoming.length === 0) {
+      list.innerHTML = '<li class="ev-place">No upcoming events at the moment.</li>';
+    } else {
+      list.innerHTML = upcoming
+        .map((e) => {
+          const name = e.url ? `<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.name)}</a>` : esc(e.name);
+          const host = e.host ? `, ${esc(e.host)}` : "";
+          return `<li><span class="ev-date">${esc(fmtDate(e.date))}</span> ${name}${host}. <span class="ev-place">${esc(e.city)}, ${esc(e.country)}</span></li>`;
+        })
+        .join("");
+    }
+
+    // Map of past events, one pin per city
+    if (typeof L === "undefined") return;
+    const past = EVENTS.filter((e) => e.date && !isUpcoming(e.date) && e.lat != null && e.lon != null);
+    const byCity = {};
+    past.forEach((e) => {
+      const key = e.city + "|" + e.country;
+      (byCity[key] = byCity[key] || { city: e.city, country: e.country, lat: e.lat, lon: e.lon, events: [] }).events.push(e);
+    });
+
+    const map = L.map("events-map", { worldCopyJump: true, scrollWheelZoom: false, minZoom: 1 }).setView([30, 0], 2);
+    const tiles = (dark) =>
+      L.tileLayer(`https://{s}.basemaps.cartocdn.com/${dark ? "dark_all" : "light_all"}/{z}/{x}/{y}{r}.png`, {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
+        subdomains: "abcd",
+        maxZoom: 19,
+      });
+    const isDark = () => document.documentElement.getAttribute("data-theme") === "dark";
+    let layer = tiles(isDark()).addTo(map);
+    new MutationObserver(() => {
+      map.removeLayer(layer);
+      layer = tiles(isDark()).addTo(map);
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
+    const color = getComputedStyle(document.documentElement).getPropertyValue("--global-theme-color").trim() || "#1c71d8";
+    const cities = Object.values(byCity);
+    const markers = [];
+    cities.forEach((c) => {
+      c.events.sort((a, b) => String(b.date).localeCompare(String(a.date)));
+      c.radius = Math.min(5 + 1.5 * c.events.length, 11);
+      c.html = `<strong>${esc(c.city)}, ${esc(c.country)}</strong><ul>` + c.events.map((e) => `<li><strong>${esc(fmtDate(e.date))}</strong> · ${esc(e.name)}</li>`).join("") + "</ul>";
+      markers.push(
+        L.circleMarker([c.lat, c.lon], { radius: c.radius, color: color, weight: 2, fillColor: color, fillOpacity: 0.6, interactive: false }).addTo(map)
+      );
+    });
+
+    // One tooltip that lists every city whose pin is under the cursor (pins can overlap when zoomed out)
+    const tip = L.tooltip({ direction: "top", className: "events-tooltip", opacity: 0.95, offset: [0, -10] });
+    let shownKey = "";
+    const hitsAt = (pt) =>
+      cities.filter((c) => map.latLngToContainerPoint(map.wrapLatLng([c.lat, c.lon])).distanceTo(pt) <= c.radius + 4);
+    const update = (e) => {
+      const hits = hitsAt(e.containerPoint);
+      map.getContainer().style.cursor = hits.length ? "pointer" : "";
+      const key = hits.map((c) => c.city).join("|");
+      if (!hits.length) {
+        if (shownKey) map.closeTooltip(tip);
+        shownKey = "";
+        return;
+      }
+      if (key === shownKey) return;
+      shownKey = key;
+      tip.setLatLng([hits[0].lat, hits[0].lon]).setContent(hits.map((c) => c.html).join('<hr style="margin:0.4rem 0">'));
+      map.openTooltip(tip);
+    };
+    map.on("mousemove click", update);
+    map.on("mouseout zoomstart movestart", () => {
+      if (shownKey) map.closeTooltip(tip);
+      shownKey = "";
+    });
+
+    if (markers.length) {
+      map.fitBounds(L.featureGroup(markers).getBounds(), { padding: [40, 40], maxZoom: 5 });
+    }
+  })();
+</script>
