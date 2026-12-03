@@ -13,6 +13,7 @@
   #events-map { width: 100%; aspect-ratio: 2 / 1; border-radius: 6px; z-index: 0; background: transparent; }
   #events-map.leaflet-container { cursor: default; }
   .events-map-wrap { position: relative; }
+  .events-pin { font-size: 22px; line-height: 26px; pointer-events: none; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25); }
   #events-map .leaflet-control-attribution { background: transparent; color: var(--global-text-color-light); }
   .events-tooltip {
     position: absolute; z-index: 1000; display: none; pointer-events: none;
@@ -24,7 +25,7 @@
   .events-tooltip ul { margin: 0.25rem 0 0; padding-left: 1rem; }
   .events-tooltip li { margin-bottom: 0.15rem; }
   .events-tooltip hr { margin: 0.35rem 0; border: 0; border-top: 1px solid var(--global-divider-color); }
-</style> <div class="events-section"> <h2>Upcoming events</h2> <ul class="events-list" id="upcoming-events"></ul> </div> <div class="events-section"> <h2>Where I have been</h2> <div class="events-map-wrap"> <div id="events-map"></div> <div class="events-tooltip" id="events-tooltip"></div> </div> </div> <script>
+</style> <div class="events-section"> <h2>Upcoming events</h2> <ul class="events-list" id="upcoming-events"></ul> </div> <div class="events-section"> <h2>Where I have been</h2> <p class="ev-place">Hover over a pin to see the events I attended there.</p> <div class="events-map-wrap"> <div id="events-map"></div> <div class="events-tooltip" id="events-tooltip"></div> </div> </div> <script>
   (function () {
     const EVENTS = [{"name":"8th BCAM–UPV/EHU Summer School on Harmonic Analysis and PDEs","type":"Summer school","host":"BCAM and UPV/EHU","city":"Bilbao","country":"Spain","date":"2026-06","lat":43.263,"lon":-2.935},{"name":"Encuentros de Análisis Real y Complejo (EARCO 2026)","type":"Conference","host":"Universidad de La Rioja","city":"Logroño","country":"Spain","date":"2026-05","lat":42.465,"lon":-2.445},{"name":"Simons School on Discrete Harmonic Analysis and Analytic Number Theory","type":"Summer school","host":"Alfréd Rényi Institute of Mathematics (Erdős Center)","city":"Budapest","country":"Hungary","date":"2026-05","lat":47.498,"lon":19.04},{"name":"1st Fourier Analysis \u0026 Beyond Workshop","type":"Workshop","host":"IMPA","city":"Rio de Janeiro","country":"Brazil","date":"2025-07","lat":-22.907,"lon":-43.173},{"name":"12th International Conference on Harmonic Analysis and Partial Differential Equations","type":"Conference","host":"ICMAT","city":"El Escorial","country":"Spain","date":"2025-06","lat":40.589,"lon":-4.148},{"name":"Conference on Modern Trends in Fourier Analysis","type":"Conference","host":"Centre de Recerca Matemàtica (CRM)","city":"Barcelona","country":"Spain","date":"2025-06","lat":41.387,"lon":2.17},{"name":"7th BCAM–UPV/EHU Summer School on Harmonic Analysis and PDEs","type":"Summer school","host":"BCAM and UPV/EHU","city":"Bilbao","country":"Spain","date":"2025-06","lat":43.263,"lon":-2.935},{"name":"RSME 7th Congress of Young Researchers","type":"Conference","host":"Real Sociedad Matemática Española (RSME)","city":"Bilbao","country":"Spain","date":"2025-01","lat":43.263,"lon":-2.935},{"name":"Mathematics in Ljubljana Summer School","type":"Summer school","host":"Faculty of Mathematics and Physics, University of Ljubljana","city":"Ljubljana","country":"Slovenia","date":"2024-07","lat":46.056,"lon":14.506},{"name":"Barcelona Analysis Conference","type":"Conference","host":"Centre de Recerca Matemàtica (CRM)","city":"Barcelona","country":"Spain","date":"2024-06","lat":41.387,"lon":2.17}] || [];
     const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -79,8 +80,17 @@
       keyboard: false,
       zoomSnap: 0,
     });
-    const WORLD = [[-58, -170], [78, 190]];
-    const fitWorld = () => map.fitBounds(WORLD, { padding: [0, 0] });
+    // Static view framed around the pins (with margin), so the map is zoomed in on where you have been.
+    // It adapts automatically when you add events in new places.
+    const pts = EVENTS.filter((e) => e.lat != null && e.lon != null);
+    const lats = pts.map((e) => e.lat), lons = pts.map((e) => e.lon);
+    const VIEW = pts.length
+      ? [
+          [Math.max(-58, Math.min(...lats) - 18), Math.max(-170, Math.min(...lons) - 35)],
+          [Math.min(78, Math.max(...lats) + 14), Math.min(190, Math.max(...lons) + 35)],
+        ]
+      : [[-58, -170], [78, 190]];
+    const fitWorld = () => map.fitBounds(VIEW, { padding: [0, 0] });
     fitWorld();
     window.addEventListener("resize", () => {
       map.invalidateSize();
@@ -94,15 +104,13 @@
     let countries = null;
     let markers = [];
     const cities = Object.values(byCity);
+    const PIN = L.divIcon({ className: "events-pin", html: "📌", iconSize: [26, 26], iconAnchor: [5, 24] });
     const drawPins = () => {
-      const color = getComputedStyle(document.documentElement).getPropertyValue("--global-theme-color").trim() || "#1c71d8";
       cities.forEach((c) => {
         c.events.sort((a, b) => String(b.date).localeCompare(String(a.date)));
-        c.radius = Math.min(5 + 1.5 * c.events.length, 11);
+        c.radius = 12;
         c.html = `<strong>${esc(c.city)}, ${esc(c.country)}</strong><ul>` + c.events.map((e) => `<li><strong>${esc(fmtDate(e.date))}</strong> · ${esc(e.name)}</li>`).join("") + "</ul>";
-        markers.push(
-          L.circleMarker([c.lat, c.lon], { radius: c.radius, color: color, weight: 2, fillColor: color, fillOpacity: 0.6, interactive: false }).addTo(map)
-        );
+        markers.push(L.marker([c.lat, c.lon], { icon: PIN, interactive: false, keyboard: false }).addTo(map));
       });
     };
 
@@ -126,8 +134,6 @@
 
     new MutationObserver(() => {
       if (countries) countries.setStyle(countryStyle());
-      const c = css("--global-theme-color", "#1c71d8");
-      markers.forEach((m) => m.setStyle({ color: c, fillColor: c }));
     }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
     // One info box (outside the map, so it is never clipped) listing every city whose pin is under the cursor
@@ -138,7 +144,9 @@
       box.style.display = "none";
       shownKey = "";
     };
-    const hitsAt = (pt) => cities.filter((c) => c.html && map.latLngToContainerPoint([c.lat, c.lon]).distanceTo(pt) <= c.radius + 4);
+    // the 📌 tip sits on the city; its head is up and to the right of it
+    const head = (c) => map.latLngToContainerPoint([c.lat, c.lon]).add([7, -13]);
+    const hitsAt = (pt) => cities.filter((c) => c.html && head(c).distanceTo(pt) <= c.radius);
     const update = (e) => {
       const hits = hitsAt(e.containerPoint);
       map.getContainer().style.cursor = hits.length ? "pointer" : "";
@@ -148,11 +156,19 @@
       shownKey = key;
       box.innerHTML = hits.map((c) => c.html).join("<hr>");
       box.style.display = "block";
-      const p0 = map.latLngToContainerPoint([hits[0].lat, hits[0].lon]);
+      const p0 = head(hits[0]);
       const r = hits[0].radius + 8;
       const W = wrap.clientWidth, w = box.offsetWidth, h = box.offsetHeight;
       const left = Math.max(0, Math.min(W - w, p0.x - w / 2));
-      const below = p0.y < map.getSize().y / 2;
+      // put the box where it fits on screen (the fixed navbar and footer can cover parts of the page)
+      const mapTop = map.getContainer().getBoundingClientRect().top;
+      const nav = document.querySelector("nav, .navbar");
+      const foot = document.querySelector("footer");
+      const topLimit = nav && getComputedStyle(nav).position === "fixed" ? nav.getBoundingClientRect().bottom : 0;
+      const bottomLimit = foot && getComputedStyle(foot).position === "fixed" ? foot.getBoundingClientRect().top : window.innerHeight;
+      const spaceBelow = bottomLimit - (mapTop + p0.y + r);
+      const spaceAbove = mapTop + p0.y - r - topLimit;
+      const below = spaceBelow >= h || spaceBelow >= spaceAbove;
       box.style.left = left + "px";
       box.style.top = (below ? p0.y + r : p0.y - r - h) + "px";
     };
