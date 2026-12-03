@@ -1,0 +1,101 @@
+# Events (conferences, workshops, summer schools).
+# - Events dated today or later appear in the "Upcoming events" list.
+# - Past events appear as pins on the map (grouped by city).
+# Fields:
+#   name: event name (required)
+#   type: Conference / Workshop / Summer school ... (optional)
+#   host: organising institution (optional)
+#   city, country: location (required)
+#   date: "YYYY-MM" or "YYYY-MM-DD", in quotes (required)
+#   lat, lon: coordinates of the city (required for the map)
+#   url: event website (optional)
+
+- name: 8th BCAM–UPV/EHU Summer School on Harmonic Analysis and PDEs
+  type: Summer school
+  host: BCAM and UPV/EHU
+  city: Bilbao
+  country: Spain
+  date: "2026-06"
+  lat: 43.263
+  lon: -2.935
+
+- name: Encuentros de Análisis Real y Complejo (EARCO 2026)
+  type: Conference
+  host: Universidad de La Rioja
+  city: Logroño
+  country: Spain
+  date: "2026-05"
+  lat: 42.465
+  lon: -2.445
+
+- name: Simons School on Discrete Harmonic Analysis and Analytic Number Theory
+  type: Summer school
+  host: Alfréd Rényi Institute of Mathematics (Erdős Center)
+  city: Budapest
+  country: Hungary
+  date: "2026-05"
+  lat: 47.498
+  lon: 19.040
+
+- name: 1st Fourier Analysis & Beyond Workshop
+  type: Workshop
+  host: IMPA
+  city: Rio de Janeiro
+  country: Brazil
+  date: "2025-07"
+  lat: -22.907
+  lon: -43.173
+
+- name: 12th International Conference on Harmonic Analysis and Partial Differential Equations
+  type: Conference
+  host: ICMAT
+  city: El Escorial
+  country: Spain
+  date: "2025-06"
+  lat: 40.589
+  lon: -4.148
+
+- name: Conference on Modern Trends in Fourier Analysis
+  type: Conference
+  host: Centre de Recerca Matemàtica (CRM)
+  city: Barcelona
+  country: Spain
+  date: "2025-06"
+  lat: 41.387
+  lon: 2.170
+
+- name: 7th BCAM–UPV/EHU Summer School on Harmonic Analysis and PDEs
+  type: Summer school
+  host: BCAM and UPV/EHU
+  city: Bilbao
+  country: Spain
+  date: "2025-06"
+  lat: 43.263
+  lon: -2.935
+
+- name: RSME 7th Congress of Young Researchers
+  type: Conference
+  host: Real Sociedad Matemática Española (RSME)
+  city: Bilbao
+  country: Spain
+  date: "2025-01"
+  lat: 43.263
+  lon: -2.935
+
+- name: Mathematics in Ljubljana Summer School
+  type: Summer school
+  host: Faculty of Mathematics and Physics, University of Ljubljana
+  city: Ljubljana
+  country: Slovenia
+  date: "2024-07"
+  lat: 46.056
+  lon: 14.506
+
+- name: Barcelona Analysis Conference
+  type: Conference
+  host: Centre de Recerca Matemàtica (CRM)
+  city: Barcelona
+  country: Spain
+  date: "2024-06"
+  lat: 41.387
+  lon: 2.170
