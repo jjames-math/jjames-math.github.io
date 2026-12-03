@@ -1,0 +1,122 @@
+<!DOCTYPE html> <html lang="en"> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <title> events | Joaquín James </title> <meta name="author" content="Joaquín James"> <meta name="description" content="Personal website of Joaquín James, PhD student in mathematics at the Basque Center for Applied Mathematics (BCAM), Bilbao. "> <meta name="keywords" content="mathematics, harmonic analysis, Fourier analysis, analysis, PhD, BCAM"> <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"> <style>
+  :root {
+    --max-content-width: 930px;
+  }
+</style> <link rel="stylesheet" href="/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%F0%9F%91%BD&lt;/text&gt;&lt;/svg&gt;"> <link rel="stylesheet" href="/assets/css/main.css?v=3116ba77db9ee1581d05bb3e86fbf7f1"> <link rel="canonical" href="https://jjames-math.github.io/events/"> <script src="/assets/js/theme.js?v=5286c3e4c334d0ecb8fc0c40ff4fa7ec"></script> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>
+    initTheme();
+  </script> </head> <body class="fixed-top-nav "> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> Joaquín James </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/">Home </a> </li> <li class="nav-item "> <a class="nav-link" href="/publications/">Publications </a> </li> <li class="nav-item active"> <a class="nav-link" href="/events/">events <span class="sr-only">(current)</span> </a> </li> <li class="nav-item "> <a class="nav-link" href="/cv/">CV </a> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title">events</h1> <p class="post-description"></p> </header> <article> <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous"> <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script> <style>
+  .events-section { margin-bottom: 2rem; }
+  .events-list { list-style: none; padding-left: 0; }
+  .events-list li { padding: 0.4rem 0; border-bottom: 1px solid var(--global-divider-color); }
+  .events-list .ev-date { display: inline-block; min-width: 6.5rem; font-weight: 500; color: var(--global-theme-color); }
+  .events-list .ev-place { color: var(--global-text-color-light); }
+  #events-map { height: 460px; width: 100%; border-radius: 6px; z-index: 0; }
+  .events-tooltip { white-space: normal; width: 290px; font-size: 0.85rem; line-height: 1.35; }
+  .events-tooltip ul { margin: 0.3rem 0 0; padding-left: 1rem; }
+  .events-tooltip li { margin-bottom: 0.2rem; }
+</style> <div class="events-section"> <h2>Upcoming events</h2> <ul class="events-list" id="upcoming-events"></ul> </div> <div class="events-section"> <h2>Where I have been</h2> <p class="ev-place">Hover over (or tap) a pin to see the events I attended there.</p> <div id="events-map"></div> </div> <script>
+  (function () {
+    const EVENTS = null || [];
+    const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+    const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+    const fmtDate = (d) => {
+      const [y, m, day] = String(d).split("-");
+      const month = m ? MONTHS[parseInt(m, 10) - 1] : "";
+      return [day ? parseInt(day, 10) : "", month, y].filter(Boolean).join(" ");
+    };
+    const isUpcoming = (d) => {
+      const s = String(d);
+      const now = new Date();
+      const pad = (n) => String(n).padStart(2, "0");
+      const thisMonth = now.getFullYear() + "-" + pad(now.getMonth() + 1);
+      const today = thisMonth + "-" + pad(now.getDate());
+      return s.length <= 7 ? s >= thisMonth : s >= today;
+    };
+
+    // Upcoming events list (soonest first)
+    const upcoming = EVENTS.filter((e) => e.date && isUpcoming(e.date)).sort((a, b) => String(a.date).localeCompare(String(b.date)));
+    const list = document.getElementById("upcoming-events");
+    if (upcoming.length === 0) {
+      list.innerHTML = '<li class="ev-place">No upcoming events at the moment.</li>';
+    } else {
+      list.innerHTML = upcoming
+        .map((e) => {
+          const name = e.url ? `<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.name)}</a>` : esc(e.name);
+          const host = e.host ? `, ${esc(e.host)}` : "";
+          return `<li><span class="ev-date">${esc(fmtDate(e.date))}</span> ${name}${host}. <span class="ev-place">${esc(e.city)}, ${esc(e.country)}</span></li>`;
+        })
+        .join("");
+    }
+
+    // Map of past events, one pin per city
+    if (typeof L === "undefined") return;
+    const past = EVENTS.filter((e) => e.date && !isUpcoming(e.date) && e.lat != null && e.lon != null);
+    const byCity = {};
+    past.forEach((e) => {
+      const key = e.city + "|" + e.country;
+      (byCity[key] = byCity[key] || { city: e.city, country: e.country, lat: e.lat, lon: e.lon, events: [] }).events.push(e);
+    });
+
+    const map = L.map("events-map", { worldCopyJump: true, scrollWheelZoom: false, minZoom: 1 }).setView([30, 0], 2);
+    const tiles = (dark) =>
+      L.tileLayer(`https://{s}.basemaps.cartocdn.com/${dark ? "dark_all" : "light_all"}/{z}/{x}/{y}{r}.png`, {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
+        subdomains: "abcd",
+        maxZoom: 19,
+      });
+    const isDark = () => document.documentElement.getAttribute("data-theme") === "dark";
+    let layer = tiles(isDark()).addTo(map);
+    new MutationObserver(() => {
+      map.removeLayer(layer);
+      layer = tiles(isDark()).addTo(map);
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
+    const color = getComputedStyle(document.documentElement).getPropertyValue("--global-theme-color").trim() || "#1c71d8";
+    const cities = Object.values(byCity);
+    const markers = [];
+    cities.forEach((c) => {
+      c.events.sort((a, b) => String(b.date).localeCompare(String(a.date)));
+      c.radius = Math.min(5 + 1.5 * c.events.length, 11);
+      c.html = `<strong>${esc(c.city)}, ${esc(c.country)}</strong><ul>` + c.events.map((e) => `<li><strong>${esc(fmtDate(e.date))}</strong> · ${esc(e.name)}</li>`).join("") + "</ul>";
+      markers.push(
+        L.circleMarker([c.lat, c.lon], { radius: c.radius, color: color, weight: 2, fillColor: color, fillOpacity: 0.6, interactive: false }).addTo(map)
+      );
+    });
+
+    // One tooltip that lists every city whose pin is under the cursor (pins can overlap when zoomed out)
+    const tip = L.tooltip({ direction: "top", className: "events-tooltip", opacity: 0.95, offset: [0, -10] });
+    let shownKey = "";
+    const hitsAt = (pt) =>
+      cities.filter((c) => map.latLngToContainerPoint(map.wrapLatLng([c.lat, c.lon])).distanceTo(pt) <= c.radius + 4);
+    const update = (e) => {
+      const hits = hitsAt(e.containerPoint);
+      map.getContainer().style.cursor = hits.length ? "pointer" : "";
+      const key = hits.map((c) => c.city).join("|");
+      if (!hits.length) {
+        if (shownKey) map.closeTooltip(tip);
+        shownKey = "";
+        return;
+      }
+      if (key === shownKey) return;
+      shownKey = key;
+      tip.setLatLng([hits[0].lat, hits[0].lon]).setContent(hits.map((c) => c.html).join('<hr style="margin:0.4rem 0">'));
+      map.openTooltip(tip);
+    };
+    map.on("mousemove click", update);
+    map.on("mouseout zoomstart movestart", () => {
+      if (shownKey) map.closeTooltip(tip);
+      shownKey = "";
+    });
+
+    if (markers.length) {
+      map.fitBounds(L.featureGroup(markers).getBounds(), { padding: [40, 40], maxZoom: 5 });
+    }
+  })();
+</script> </article> </div> </div> <footer class="fixed-bottom" role="contentinfo"> <div class="container mt-0"> © Copyright 2026 Joaquín James. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener" target="_blank">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>. </div> </footer> <script>
+  window.alFolio = {
+    compatBootstrap: false
+  };
+</script> <script src="/assets/js/nav-toggle.js?v=141bd79a73ebc0f0b6ea58e440ae79fc"></script> <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script> <script defer src="/assets/js/masonry.js?v=e49affc7bd2646f6acdad1dbe02c2359" type="text/javascript"></script> <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script> <script src="/assets/al_math/js/mathjax-setup.js"></script> <script src="/assets/js/tooltips-setup.js?v=fe487e99db6c43751e6e7bdb2d6a0611"></script> <script src="/assets/js/no_defer.js?v=53b1b1a645525975c963ce8bf8bfefcf"></script> <script defer src="/assets/js/common.js?v=87baac90f765f2f3362dcf6aaf312a8a"></script> <script defer src="/assets/js/copy_code.js?v=c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script> <script defer src="/assets/js/jupyter_new_tab.js?v=896d254890d9b47f0281f63bfccf0dee"></script> <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script> <script async src="https://badge.dimensions.ai/badge.js"></script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/assets/al_img_tools/js/zoom.js"></script> <script defer src="/assets/js/progress-bar.js?v=499464c5c63ced6cf7ad62509f1e2610" type="text/javascript"></script> <script src="https://cdn.jsdelivr.net/npm/vanilla-back-to-top@7.2.1/dist/vanilla-back-to-top.min.js" integrity="sha256-uMJJ3EoTyfRBoTbR+lrfu1uRQ87RZG8AR3cVNuQVeFg=" crossorigin="anonymous"></script> <script>
+    addBackToTop();
+  </script> </body> </html>
