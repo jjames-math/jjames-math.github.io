@@ -27,4 +27,4 @@ I am a PhD student at the [Basque Center for Applied Mathematics (BCAM)](https:/
 
 Before joining BCAM, I completed a Master's degree in Advanced Mathematics at the Universitat de Barcelona (2023–2024), where I wrote my Master's thesis on the concentration of analytic functions under the supervision of Dr. Joaquim Ortega-Cerdà. I obtained my Bachelor's degree in Mathematics from the Universitat de les Illes Balears (2019–2023), with a final degree project on stochastic differential equations supervised by Dr. Bartomeu Coll.
 
-When I'm not doing mathematics, you'll probably find me learning about economics, playing chess, listening to music or out fishing whenever I get the chance.
+When I'm not doing mathematics, you'll probably find me learning about economics, drinking coffee, playing chess, listening to music or out fishing whenever I get the chance.
