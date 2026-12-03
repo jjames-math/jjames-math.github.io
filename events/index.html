@@ -10,12 +10,11 @@
   .events-list li { padding: 0.4rem 0; border-bottom: 1px solid var(--global-divider-color); }
   .events-list .ev-date { display: inline-block; min-width: 6.5rem; font-weight: 500; color: var(--global-theme-color); }
   .events-list .ev-place { color: var(--global-text-color-light); }
-  #events-map { width: 100%; aspect-ratio: 2 / 1; border-radius: 6px; z-index: 0; background: var(--global-bg-color); }
-  #events-map.leaflet-container { cursor: default; }
+  #events-map { height: 460px; width: 100%; border-radius: 6px; z-index: 0; }
   .events-tooltip { white-space: normal; width: 290px; font-size: 0.85rem; line-height: 1.35; }
   .events-tooltip ul { margin: 0.3rem 0 0; padding-left: 1rem; }
   .events-tooltip li { margin-bottom: 0.2rem; }
-</style> <div class="events-section"> <h2>Upcoming events</h2> <ul class="events-list" id="upcoming-events"></ul> </div> <div class="events-section"> <h2>Where I have been</h2> <p class="ev-place">Hover over a pin to see the events I attended there.</p> <div id="events-map"></div> </div> <script>
+</style> <div class="events-section"> <h2>Upcoming events</h2> <ul class="events-list" id="upcoming-events"></ul> </div> <div class="events-section"> <h2>Where I have been</h2> <p class="ev-place">Hover over (or tap) a pin to see the events I attended there.</p> <div id="events-map"></div> </div> <script>
   (function () {
     const EVENTS = [{"name":"8th BCAM–UPV/EHU Summer School on Harmonic Analysis and PDEs","type":"Summer school","host":"BCAM and UPV/EHU","city":"Bilbao","country":"Spain","date":"2026-06","lat":43.263,"lon":-2.935},{"name":"Encuentros de Análisis Real y Complejo (EARCO 2026)","type":"Conference","host":"Universidad de La Rioja","city":"Logroño","country":"Spain","date":"2026-05","lat":42.465,"lon":-2.445},{"name":"Simons School on Discrete Harmonic Analysis and Analytic Number Theory","type":"Summer school","host":"Alfréd Rényi Institute of Mathematics (Erdős Center)","city":"Budapest","country":"Hungary","date":"2026-05","lat":47.498,"lon":19.04},{"name":"1st Fourier Analysis \u0026 Beyond Workshop","type":"Workshop","host":"IMPA","city":"Rio de Janeiro","country":"Brazil","date":"2025-07","lat":-22.907,"lon":-43.173},{"name":"12th International Conference on Harmonic Analysis and Partial Differential Equations","type":"Conference","host":"ICMAT","city":"El Escorial","country":"Spain","date":"2025-06","lat":40.589,"lon":-4.148},{"name":"Conference on Modern Trends in Fourier Analysis","type":"Conference","host":"Centre de Recerca Matemàtica (CRM)","city":"Barcelona","country":"Spain","date":"2025-06","lat":41.387,"lon":2.17},{"name":"7th BCAM–UPV/EHU Summer School on Harmonic Analysis and PDEs","type":"Summer school","host":"BCAM and UPV/EHU","city":"Bilbao","country":"Spain","date":"2025-06","lat":43.263,"lon":-2.935},{"name":"RSME 7th Congress of Young Researchers","type":"Conference","host":"Real Sociedad Matemática Española (RSME)","city":"Bilbao","country":"Spain","date":"2025-01","lat":43.263,"lon":-2.935},{"name":"Mathematics in Ljubljana Summer School","type":"Summer school","host":"Faculty of Mathematics and Physics, University of Ljubljana","city":"Ljubljana","country":"Slovenia","date":"2024-07","lat":46.056,"lon":14.506},{"name":"Barcelona Analysis Conference","type":"Conference","host":"Centre de Recerca Matemàtica (CRM)","city":"Barcelona","country":"Spain","date":"2024-06","lat":41.387,"lon":2.17}] || [];
     const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -59,29 +58,12 @@
       (byCity[key] = byCity[key] || { city: e.city, country: e.country, lat: e.lat, lon: e.lon, events: [] }).events.push(e);
     });
 
-    // Static world map: no zoom, no dragging
-    const map = L.map("events-map", {
-      zoomControl: false,
-      dragging: false,
-      scrollWheelZoom: false,
-      doubleClickZoom: false,
-      touchZoom: false,
-      boxZoom: false,
-      keyboard: false,
-      zoomSnap: 0,
-    });
-    const WORLD = [[-58, -170], [78, 190]];
-    const fitWorld = () => map.fitBounds(WORLD, { padding: [0, 0] });
-    fitWorld();
-    window.addEventListener("resize", () => {
-      map.invalidateSize();
-      fitWorld();
-    });
+    const map = L.map("events-map", { worldCopyJump: true, scrollWheelZoom: false, minZoom: 1 }).setView([30, 0], 2);
     const tiles = (dark) =>
       L.tileLayer(`https://{s}.basemaps.cartocdn.com/${dark ? "dark_all" : "light_all"}/{z}/{x}/{y}{r}.png`, {
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
         subdomains: "abcd",
-        noWrap: true,
+        maxZoom: 19,
       });
     const isDark = () => document.documentElement.getAttribute("data-theme") === "dark";
     let layer = tiles(isDark()).addTo(map);
@@ -122,11 +104,14 @@
       map.openTooltip(tip);
     };
     map.on("mousemove click", update);
-    map.on("mouseout", () => {
+    map.on("mouseout zoomstart movestart", () => {
       if (shownKey) map.closeTooltip(tip);
       shownKey = "";
     });
 
+    if (markers.length) {
+      map.fitBounds(L.featureGroup(markers).getBounds(), { padding: [40, 40], maxZoom: 5 });
+    }
   })();
 </script> </article> </div> </div> <footer class="fixed-bottom" role="contentinfo"> <div class="container mt-0"> © Copyright 2026 Joaquín James. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener" target="_blank">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>. </div> </footer> <script>
   window.alFolio = {
