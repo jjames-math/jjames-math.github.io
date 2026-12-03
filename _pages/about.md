@@ -1,8 +1,7 @@
 ---
 layout: about
-title: about
+title: Home
 permalink: /
-subtitle: PhD student at the <a href='https://www.bcamath.org/'>Basque Center for Applied Mathematics (BCAM)</a>, Bilbao.
 
 profile:
   align: right
